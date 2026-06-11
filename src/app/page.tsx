@@ -772,7 +772,7 @@ function CollapsibleSidebar({ isCollapsed, onToggle, activeItem, onItemClick, de
       {/* Navigation */}
       <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
         {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
+          const Icon = item.icon as React.ComponentType<{ className?: string }>;
           const isActive = item.id === activeItem;
           const isDevices = item.id === 'devices';
           const isIncidents = item.id === 'incidents';
