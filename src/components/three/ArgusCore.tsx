@@ -16,6 +16,7 @@ const MODE_COLOR: Record<ArgusMode, THREE.Color> = {
 };
 
 function CoreRig({ mode }: { mode: ArgusMode }) {
+  const rig = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Mesh>(null);
   const shell = useRef<THREE.Mesh>(null);
   const ring1 = useRef<THREE.Mesh>(null);
@@ -28,6 +29,12 @@ function CoreRig({ mode }: { mode: ArgusMode }) {
     const target = MODE_COLOR[mode] ?? MODE_COLOR.idle;
     cur.current.lerp(target, d * 2.2);
     const t = state.clock.elapsedTime;
+
+    // Gentle parallax — the whole rig leans toward the pointer.
+    if (rig.current) {
+      rig.current.rotation.y += (state.pointer.x * 0.35 - rig.current.rotation.y) * 0.04;
+      rig.current.rotation.x += (-state.pointer.y * 0.25 - rig.current.rotation.x) * 0.04;
+    }
 
     if (inner.current) {
       const m = inner.current.material as THREE.MeshStandardMaterial;
@@ -48,7 +55,7 @@ function CoreRig({ mode }: { mode: ArgusMode }) {
   });
 
   return (
-    <group>
+    <group ref={rig}>
       <pointLight ref={light} position={[0, 0, 3]} intensity={3.2} distance={14} />
       <pointLight position={[-4, 2, -3]} intensity={1} color="#8B7BFF" />
 

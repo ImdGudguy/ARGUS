@@ -40,8 +40,23 @@ export default function ArgusLanding() {
 
   return (
     <main className="relative bg-argus-obsidian text-white">
+      {/* Top brand bar */}
+      <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8">
+        <span className="text-sm font-black tracking-[0.35em] text-white">ARGUS</span>
+        <Link href="/login" className="text-[0.7rem] uppercase tracking-[0.25em] text-white/70 transition-colors hover:text-argus-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-argus-teal/60 rounded">
+          Sign in
+        </Link>
+      </header>
+
       {/* ============================= HERO ============================= */}
       <section className="relative h-[100dvh] overflow-hidden">
+        {/* faint cyber grid */}
+        <div className="pointer-events-none absolute inset-0" style={{
+          backgroundImage: 'linear-gradient(rgba(37,232,200,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(37,232,200,0.05) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          WebkitMaskImage: 'radial-gradient(circle at 50% 45%, black, transparent 72%)',
+          maskImage: 'radial-gradient(circle at 50% 45%, black, transparent 72%)',
+        }} />
         {/* 3D core (or reduced-motion fallback) */}
         <div className="absolute inset-0">
           {reduced ? (
