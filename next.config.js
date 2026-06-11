@@ -5,6 +5,11 @@
 // pragmatic (allows the inline styles/bootstrap Next.js + Framer Motion emit);
 // it can be tightened to nonces later. Fonts are self-hosted by next/font, and
 // the Anthropic call is server-side, so no third-party origins are needed.
+// `next dev` compiles client code with eval-based source maps and talks to the
+// HMR server over a websocket, so development needs 'unsafe-eval' + ws:. These
+// are NEVER added to the production policy.
+const isDev = process.env.NODE_ENV !== 'production';
+
 const ContentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -14,8 +19,10 @@ const ContentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline'",
-  "connect-src 'self' https:",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `connect-src 'self' https:${isDev ? ' ws: wss:' : ''}`,
+  // worker-src for WebGL libs that spin up workers (e.g. three-mesh-bvh).
+  "worker-src 'self' blob:",
   "upgrade-insecure-requests",
 ].join('; ');
 
