@@ -17,6 +17,14 @@ module.exports = {
         'neon-yellow': '#facc15',
         'space-black': '#0a0a12',
         'space-dark': '#12121a',
+        // ===== ARGUS V2.0 brand palette (plasma teal + electric amber on obsidian) =====
+        'argus-obsidian': '#05060A',
+        'argus-panel': '#0B0E14',
+        'argus-teal': '#25E8C8',
+        'argus-teal-dim': '#0E5247',
+        'argus-amber': '#FFB347',
+        'argus-violet': '#8B7BFF',
+        'argus-threat': '#FF3D71',
         // Semantic tokens (intent-named) layered over the neon palette so
         // component code expresses meaning, not raw hue. Per UI/UX color-semantic.
         primary: '#00e5ff',   // brand / primary action  (cyan)

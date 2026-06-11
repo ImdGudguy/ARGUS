@@ -22,6 +22,7 @@ export async function middleware(req: NextRequest) {
   // Public: login, legal pages, auth endpoints, and the agent ingest channel.
   if (
     pathname === '/login' || pathname === '/terms' || pathname === '/privacy' ||
+    pathname === '/v2' ||
     pathname.startsWith('/api/auth/') || isAgentChannel(pathname)
   ) {
     return NextResponse.next();
